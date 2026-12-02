@@ -6,6 +6,7 @@ in
   home.packages = [ pkgs.brave-origin ];
   home.sessionVariables.BROWSER = "brave-origin";
 
+  xdg.mimeApps.enable = true;
   xdg.mimeApps.defaultApplications = {
     "text/html" = desktop;
     "application/xhtml+xml" = desktop;

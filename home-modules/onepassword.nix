@@ -20,6 +20,12 @@ let
     "_1password-gui"
     "package"
   ] pkgs._1password-gui osConfig;
+
+  sshSigner =
+    if isDarwin then
+      "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+    else
+      lib.getExe' onePasswordGui "op-ssh-sign";
 in
 {
   # IdentityAgent covers outbound ssh/git. Do not export SSH_AUTH_SOCK when
@@ -35,6 +41,9 @@ in
       "*".IdentityAgent = ''"${agentSock}"'';
     };
 
+    # Git commit signing (format and key are in git.nix).
+    git.signing.signer = sshSigner;
+
     fish.shellInit = ''
       if not set -q SSH_CONNECTION
         set -gx SSH_AUTH_SOCK "${agentSock}"
@@ -46,7 +55,7 @@ in
     SSH_AUTH_SOCK = agentSock;
   };
 
-  # Start in the Hyprland UWSM session, after DMS creates the StatusNotifier
+  # Start in the Hyprland UWSM session, after Dux Shell creates the StatusNotifier
   # watcher. Electron does not retry the tray if it launches first. Do not also
   # order this service after graphical-session.target: that target is ordered
   # after the UWSM session, so doing both creates a startup cycle and systemd

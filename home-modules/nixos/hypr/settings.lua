@@ -33,7 +33,7 @@ hl.config({
             enabled = true,
             range = 16,
             render_power = 3,
-            color = "0xee1a1a1a",
+            color = 0xee1a1a1a,
         },
     },
     animations = {

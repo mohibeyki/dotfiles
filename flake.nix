@@ -36,7 +36,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dms = {
+    dux = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -46,7 +46,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dms-plugin-registry = {
+    dux-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -94,10 +94,23 @@
           { pkgs, system, ... }:
           let
             treefmt = pkgs.treefmt.withConfig {
-              runtimeInputs = [ pkgs.nixfmt ];
-              settings.formatter.nixfmt = {
-                command = "nixfmt";
-                includes = [ "*.nix" ];
+              runtimeInputs = [
+                pkgs.nixfmt
+                pkgs.stylua
+              ];
+              settings.formatter = {
+                nixfmt = {
+                  command = "nixfmt";
+                  includes = [ "*.nix" ];
+                };
+                stylua = {
+                  command = "stylua";
+                  options = [
+                    "--config-path"
+                    "${./.stylua.toml}"
+                  ];
+                  includes = [ "*.lua" ];
+                };
               };
             };
           in

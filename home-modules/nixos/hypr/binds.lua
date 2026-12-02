@@ -1,12 +1,5 @@
-local main_mod = "SUPER"
-
-local function bind(key, action, options)
-    hl.bind(key, action, options or {})
-end
-
-local function exec(key, command, options)
-    bind(key, hl.dsp.exec_cmd(command), options)
-end
+local util = require("bind-util")
+local main_mod, bind, exec = util.main_mod, util.bind, util.exec
 
 exec(main_mod .. " + RETURN", "uwsm app -- ghostty")
 exec(main_mod .. " + B", "uwsm app -- brave-origin")
@@ -80,8 +73,6 @@ for i = 1, 10 do
     bind(main_mod .. " + " .. key, hl.dsp.focus({ workspace = workspace }))
     bind(main_mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace, follow = false }))
 end
-
-local volume_options = { locked = true, repeating = true }
 
 bind(main_mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind(main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })

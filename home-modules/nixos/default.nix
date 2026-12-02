@@ -4,7 +4,7 @@
     ./desktop-apps.nix
     ./hyprland.nix
     ./mangohud.nix
-    ./dms.nix
+    ./dux.nix
     ./theme.nix
     ./browser.nix
   ];

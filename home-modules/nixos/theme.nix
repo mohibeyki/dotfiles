@@ -72,6 +72,4 @@ in
   # (reports prefer-light) and KDE apps like Dolphin (mismatched alternating
   # row colors).
   systemd.user.sessionVariables.QT_QPA_PLATFORMTHEME = "kde";
-
-  xdg.mimeApps.enable = true;
 }

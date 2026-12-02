@@ -70,9 +70,9 @@ The current flake inputs are:
 | `nix-darwin` | macOS system configuration |
 | `hyprland` | Hyprland packages and NixOS integration |
 | `nix-flatpak` | Flatpak integration on NixOS |
-| `dms` | Dux Shell Home Manager module |
+| `dux` | Dux Shell Home Manager module |
 | `dgop` | Dux system monitoring CLI |
-| `dms-plugin-registry` | Dux Shell plugins |
+| `dux-plugin-registry` | Dux Shell plugins |
 | `rose-pine-hyprcursor` | Hyprcursor theme |
 | `neovim-nightly-overlay` | Nightly Neovim overlay |
 | `llm-agents` | LLM command-line tools |

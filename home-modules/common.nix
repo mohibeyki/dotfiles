@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   ...
 }:
 {
@@ -27,10 +26,7 @@
       };
     };
 
-    man = {
-      enable = true;
-      package = pkgs.man;
-    };
+    man.enable = true;
 
     direnv = {
       enable = true;
@@ -51,6 +47,5 @@
       enable = true;
       enableFishIntegration = true;
     };
-
   };
 }

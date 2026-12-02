@@ -57,7 +57,7 @@ Home Manager's `dotfiles.host` option carries NixOS-specific values:
 - `monitors` defines monitor output, mode, position, scale, bit depth, VRR, color mode, and optional ICC profile.
 - `workspaces` defines Hyprland workspace IDs, monitor assignments, defaults, and persistence.
 
-`home-modules/nixos/hyprland.nix` generates host Lua data and `uwsm/env-hyprland`. The compositor runs through UWSM; Dux Shell and the 1Password GUI service are tied to the Hyprland UWSM session. The 1Password service is ordered after Dux Shell for tray integration. The main and side monitor hardware descriptions are intentionally specific to `sauron`; the secondary-monitor toggle targets the configured side display. Do not generalize these identifiers unless asked. NixOS desktop modules are not imported on Darwin.
+`home-modules/nixos/hyprland.nix` generates host Lua data and `uwsm/env-hyprland`. The compositor runs through UWSM; Dux Shell and the 1Password GUI service are tied to the Hyprland UWSM session. The 1Password service is ordered after Dux Shell for tray integration. `hypr/hyprland.lua` loads only the Dux-generated `dms/windowrules.lua` and `dms/layout.lua` from `~/.config/hypr/dms/` with `pcall(require, ...)`, before the repo's settings so the repo wins on overlapping keys; the other Dux fragments are skipped on purpose. Keybinds are split into `binds.lua` and `binds-dux.lua`, which share helpers from `bind-util.lua`. Upstream Dux identifiers keep their `dms` names (the `dms` CLI, `dms.service`, `programs.dank-material-shell`, the `dms-greeter` user, `~/.config/hypr/dms/`); repo-owned names use `dux`. The main and side monitor hardware descriptions are intentionally specific to `sauron`; the secondary-monitor toggle targets the configured side display. Do not generalize these identifiers unless asked. NixOS desktop modules are not imported on Darwin.
 
 ## Configuration conventions
 
@@ -87,9 +87,9 @@ Home Manager's `dotfiles.host` option carries NixOS-specific values:
 | `nix-darwin` | macOS system configuration |
 | `hyprland` | Hyprland packages and NixOS module |
 | `nix-flatpak` | Flatpak integration on NixOS |
-| `dms` | Dux Shell Home Manager module |
+| `dux` | Dux Shell Home Manager module |
 | `dgop` | Dux system monitoring CLI |
-| `dms-plugin-registry` | Dux Shell plugins |
+| `dux-plugin-registry` | Dux Shell plugins |
 | `rose-pine-hyprcursor` | Hyprcursor theme |
 | `neovim-nightly-overlay` | Nightly Neovim overlay |
 | `llm-agents` | LLM command-line tools |

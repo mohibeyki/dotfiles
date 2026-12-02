@@ -1,25 +1,6 @@
-{
-  lib,
-  osConfig,
-  pkgs,
-  ...
-}:
+_:
 let
-  inherit (pkgs.stdenv.hostPlatform) isDarwin;
-
   signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJWAa0kKyejpLeHARiBUsnJvzgljWIzBJnGm2BcueVWk";
-
-  onePasswordGui = lib.attrByPath [
-    "programs"
-    "_1password-gui"
-    "package"
-  ] pkgs._1password-gui osConfig;
-
-  signer =
-    if isDarwin then
-      "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
-    else
-      lib.getExe' onePasswordGui "op-ssh-sign";
 in
 {
   programs.git = {
@@ -30,7 +11,7 @@ in
       format = "ssh";
       signByDefault = true;
       key = signingKey;
-      inherit signer;
+      # signer is set by onepassword.nix.
       allowedSigners = ''
         mohibeyki@gmail.com namespaces="git" ${signingKey}
       '';
@@ -50,7 +31,6 @@ in
         hist = "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
       };
 
-      core.editor = "nvim";
       init.defaultBranch = "main";
       push.autoSetupRemote = true;
     };

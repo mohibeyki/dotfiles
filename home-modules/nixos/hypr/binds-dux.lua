@@ -1,4 +1,8 @@
--- Dux Shell binds
+-- Dux Shell binds. The `dms` CLI keeps its upstream name.
+local util = require("bind-util")
+local main_mod, exec = util.main_mod, util.exec
+local volume_options = { locked = true, repeating = true }
+
 exec(main_mod .. " + P", "dms ipc call spotlight toggle")
 exec(main_mod .. " + SHIFT + P", "dms ipc call spotlight toggleQuery '!'")
 exec(main_mod .. " + C", "dms ipc call control-center toggle")

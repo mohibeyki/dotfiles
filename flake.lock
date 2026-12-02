@@ -118,7 +118,7 @@
         "type": "github"
       }
     },
-    "dms": {
+    "dux": {
       "inputs": {
         "dank-qml-common": "dank-qml-common",
         "flake-compat": "flake-compat",
@@ -141,7 +141,7 @@
         "type": "github"
       }
     },
-    "dms-plugin-registry": {
+    "dux-plugin-registry": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -829,8 +829,8 @@
     "root": {
       "inputs": {
         "dgop": "dgop",
-        "dms": "dms",
-        "dms-plugin-registry": "dms-plugin-registry",
+        "dux": "dux",
+        "dux-plugin-registry": "dux-plugin-registry",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "hyprland": "hyprland",

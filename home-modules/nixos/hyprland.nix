@@ -78,8 +78,6 @@ let
       persistent = ${if workspace.persistent then "true" else "false"},
     },'';
 
-  bindsLua = builtins.readFile ./hypr/binds.lua + "\n" + builtins.readFile ./hypr/binds-dms.lua;
-
   secondaryMonitor = lib.findFirst (
     monitor: monitor.output == "desc:ASUSTek COMPUTER INC XG32UCDS W3LMQV042954"
   ) (throw "The configured secondary monitor is missing from dotfiles.host.monitors") host.monitors;
@@ -123,7 +121,9 @@ in
       export HYPRLAND_NO_SD_TARGET=1
     '';
     "hypr/hyprland.lua".source = ./hypr/hyprland.lua;
-    "hypr/binds.lua".text = bindsLua;
+    "hypr/bind-util.lua".source = ./hypr/bind-util.lua;
+    "hypr/binds.lua".source = ./hypr/binds.lua;
+    "hypr/binds-dux.lua".source = ./hypr/binds-dux.lua;
     "hypr/host.lua".source = ./hypr/host.lua;
     "hypr/rules.lua".source = ./hypr/rules.lua;
     "hypr/settings.lua".source = ./hypr/settings.lua;

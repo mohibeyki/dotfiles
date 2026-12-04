@@ -47,6 +47,10 @@ hl.config({
     dwindle = {
         preserve_split = true,
     },
+    render = {
+        -- auto HDR forces a monitor resync on fullscreen
+        cm_auto_hdr = 0,
+    },
     xwayland = {
         force_zero_scaling = true,
     },

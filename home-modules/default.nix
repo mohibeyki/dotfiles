@@ -8,6 +8,7 @@
     ./fish.nix
     ./ghostty.nix
     ./git.nix
+    ./herdr.nix
     ./neovim.nix
     ./onepassword.nix
     ./rclone.nix

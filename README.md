@@ -54,6 +54,8 @@ statix check
 
 Coding-agent CLIs from `llm-agents` (including Pi and OpenCode) are installed through `home-modules/user-dev.nix`. Pi is intentionally Nix-managed through `llm-agents`; OpenCode has no custom Home Manager configuration. Claude Code is installed from Nix on Linux only; macOS uses the native installer.
 
+`home-modules/herdr.nix` configures Herdr; on macOS, `home-modules/herdr/` holds the live Herdr app `keys.json` and `settings.json`.
+
 The NixOS host imports `home-manager.nixosModules.home-manager`, the NixOS modules, shared modules, and the shared and NixOS-only Home Manager module aggregates. Darwin imports its corresponding Home Manager and Darwin modules. Per-host monitor and workspace data is declared in `nixos-configurations/sauron/default.nix` and exposed through the typed `dotfiles.host` Home Manager option.
 
 Hyprland runs under UWSM. Nix generates `hypr/generated-host.lua` from the host's monitor and workspace settings and writes session-scoped variables to `uwsm/env-hyprland`. Dux Shell and the 1Password desktop service start in the Hyprland UWSM session; the latter is ordered after Dux Shell for tray integration.

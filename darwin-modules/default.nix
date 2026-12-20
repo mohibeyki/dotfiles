@@ -8,6 +8,7 @@
     inputs.home-manager.darwinModules.home-manager
     ../modules/system-dev.nix
     ../modules/shared.nix
+    ./homebrew.nix
   ];
 
   system.primaryUser = "mohi";

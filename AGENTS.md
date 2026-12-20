@@ -46,6 +46,7 @@ statix check
 - `modules/` — shared Nix settings, fonts, packages, and system development tools.
 - `home-configurations/mohi/` — shared Home Manager username, home directory, and state version.
 - `home-modules/` — shared Home Manager settings; `home-modules/nixos/` contains Linux desktop modules and Hyprland Lua files.
+- `darwin-modules/homebrew.nix` — nix-homebrew pins Homebrew and its core and cask taps; nix-darwin installs the OmniWM cask, with OmniWM `settings.luau` and `init.luau` in `home-modules/omniwm/`.
 
 ## Flake architecture
 
@@ -95,6 +96,9 @@ Home Manager's `dotfiles.host` option carries NixOS-specific values:
 | `neovim-nightly-overlay` | Nightly Neovim overlay |
 | `llm-agents` | LLM command-line tools |
 | `lanzaboote` | Secure Boot |
+| `nix-homebrew` | Pinned Homebrew on macOS |
+| `homebrew-core` | Pinned Homebrew core tap |
+| `homebrew-cask` | Pinned Homebrew cask tap |
 
 ## Adding packages
 

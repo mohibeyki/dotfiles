@@ -56,6 +56,8 @@ Coding-agent CLIs from `llm-agents` (including Pi and OpenCode) are installed th
 
 `home-modules/herdr.nix` configures Herdr; on macOS, `home-modules/herdr/` holds the live Herdr app `keys.json` and `settings.json`.
 
+`darwin-modules/homebrew.nix` installs OmniWM as a Homebrew cask on macOS; its `settings.luau` and `init.luau` live in `home-modules/omniwm/`. Homebrew and its taps are pinned by nix-homebrew.
+
 The NixOS host imports `home-manager.nixosModules.home-manager`, the NixOS modules, shared modules, and the shared and NixOS-only Home Manager module aggregates. Darwin imports its corresponding Home Manager and Darwin modules. Per-host monitor and workspace data is declared in `nixos-configurations/sauron/default.nix` and exposed through the typed `dotfiles.host` Home Manager option.
 
 Hyprland runs under UWSM. Nix generates `hypr/generated-host.lua` from the host's monitor and workspace settings and writes session-scoped variables to `uwsm/env-hyprland`. Dux Shell and the 1Password desktop service start in the Hyprland UWSM session; the latter is ordered after Dux Shell for tray integration.

@@ -10,6 +10,7 @@
     ./git.nix
     ./herdr.nix
     ./neovim.nix
+    ./omniwm.nix
     ./onepassword.nix
     ./rclone.nix
     ./ssh.nix

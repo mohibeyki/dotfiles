@@ -10,5 +10,4 @@ bind("J", "down")
 bind("K", "up")
 bind("L", "right")
 
-wm.keymap.set("Option+Return", wm.cmd.toggleFullscreen())
 wm.keymap.set("Option+F", wm.cmd.toggleContainerFullPrimarySpan())

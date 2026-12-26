@@ -17,8 +17,10 @@
     taps = builtins.attrNames config.nix-homebrew.taps;
     onActivation = {
       autoUpdate = false;
+      upgrade = true;
       cleanup = "zap";
     };
+    greedyCasks = true;
     casks = [ "omniwm" ];
   };
 }

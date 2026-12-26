@@ -1112,7 +1112,7 @@ local settings: OmniWMSettings = {
             id = "overview.closeSelection",
         },
         {
-            binding = "Control+Option+Space",
+            binding = "Option+Space",
             id = "openCommandPalette",
         },
         {

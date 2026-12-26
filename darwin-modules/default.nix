@@ -11,7 +11,10 @@
     ./homebrew.nix
   ];
 
-  system.primaryUser = "mohi";
+  system = {
+    primaryUser = "mohi";
+    defaults.dock.autohide = true;
+  };
 
   nix.gc.interval = [
     {

@@ -44,6 +44,7 @@ statix check
 - `nixos-modules/` — NixOS base, desktop, Hyprland, greeter, Secure Boot, gaming, NVIDIA, and containers modules.
 - `darwin-modules/` — Darwin settings and imports for shared system modules.
 - `modules/` — shared Nix settings, fonts, packages, and system development tools.
+- `packages/strata/` — the Strata engines (CUDA, `sm_89`; `q4_lite` for Qwen, `strata-glimmer` for Glimmer), the server, and the model setup script.
 - `home-configurations/mohi/` — shared Home Manager username, home directory, and state version.
 - `home-modules/` — shared Home Manager settings; `home-modules/nixos/` contains Linux desktop modules and Hyprland Lua files.
 - `darwin-modules/homebrew.nix` — nix-homebrew pins Homebrew and its core and cask taps; nix-darwin installs the OmniWM cask, with OmniWM `settings.luau` and `init.luau` in `home-modules/omniwm/`.
@@ -59,6 +60,20 @@ Home Manager's `dotfiles.host` option carries NixOS-specific values:
 - `workspaces` defines Hyprland workspace IDs, monitor assignments, defaults, and persistence.
 
 `home-modules/nixos/hyprland.nix` generates host Lua data and `uwsm/env-hyprland`. The compositor runs through UWSM; Dux Shell and the 1Password GUI service are tied to the Hyprland UWSM session. The 1Password service is ordered after Dux Shell for tray integration. `hypr/hyprland.lua` loads only the Dux-generated `dms/windowrules.lua` and `dms/layout.lua` from `~/.config/hypr/dms/` with `pcall(require, ...)`, before the repo's settings so the repo wins on overlapping keys; the other Dux fragments are skipped on purpose. Keybinds are split into `binds.lua` and `binds-dux.lua`, which share helpers from `bind-util.lua`. Upstream Dux identifiers keep their `dms` names (the `dms` CLI, `dms.service`, `programs.dank-material-shell`, the `dms-greeter` user, `~/.config/hypr/dms/`); repo-owned names use `dux`. The main and side monitor hardware descriptions are intentionally specific to `sauron`; the secondary-monitor toggle targets the configured side display. Do not generalize these identifiers unless asked. NixOS desktop modules are not imported on Darwin.
+
+## Local model server
+
+`home-modules/nixos/llm-serving/` runs two models with Strata on `sauron`: Qwen4-35B-A3B (fast) and Muse Glimmer 1.5 30B (careful).
+
+- `models.nix` holds one entry for each model. The services, client configs, fish functions, and widget data come from it. Add a model there, and add its files to `packages/strata/setup-model.py`.
+- `llm-serving-qwen.service` and `llm-serving-glimmer.service` are systemd user services. They do not start at login. `systemctl --user start llm-serving-qwen` returns when the server is healthy. Logs: `journalctl --user -u llm-serving-<model>` and `~/.local/state/strata/<model>-engine.log`.
+- Only one model runs at a time, on `127.0.0.1:8095`. `Conflicts=` and `After=` make systemd stop one before it starts the other.
+- `qwenVramReserveMib` in `models.nix` sets the VRAM that stays free with Qwen. Glimmer leaves about 2.4 GB free.
+- Glimmer uses reasoning effort `low` when a request names none. A client can select `medium`, `high`, or `xhigh`. The server applies the sampling of the model card.
+- Fish functions `opencode-qwen`, `opencode-glimmer`, `pi-qwen`, and `pi-glimmer` start the service and then the client. They ask before they stop the other model. They do not change the client settings in the home directory.
+- The Dux plugin in `plugin/` shows the model state and GPU use. Its popout starts, stops, and switches models. Middle click starts or stops the last model. The defaults for the shown statistics and the poll interval are in `default.nix`. Changes in the popout are kept in the Dux plugin state.
+- Nix enables the plugin, and `home-modules/nixos/dux.nix` puts it in the bar. `settings.json` and `plugin_settings.json` are read-only, so change the bar and the plugin switches in Nix.
+- Model files are in `~/.local/share/strata`, not in the Nix store. Run `strata-setup [qwen|glimmer|all]` to download and prepare them. It keeps the files that are there. `strata-setup --from DIR` reuses the files of an older Strata folder.
 
 ## Configuration conventions
 

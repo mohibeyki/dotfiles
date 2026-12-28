@@ -1,0 +1,12 @@
+{
+    "id": "llmServing",
+    "name": "LLM serving",
+    "description": "Choose a local model and watch the GPU",
+    "version": "1.0.0",
+    "author": "dotfiles",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./LlmServingWidget.qml",
+    "icon": "neurology",
+    "permissions": ["process"]
+}

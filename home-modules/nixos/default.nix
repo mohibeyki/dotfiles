@@ -7,5 +7,6 @@
     ./dux.nix
     ./theme.nix
     ./browser.nix
+    ./llm-serving
   ];
 }

@@ -1,0 +1,6 @@
+singleton Backend 1.0 Backend.qml
+ModelCard 1.0 ModelCard.qml
+GpuPanel 1.0 GpuPanel.qml
+SettingsSection 1.0 SettingsSection.qml
+StatReadout 1.0 StatReadout.qml
+ModelIcon 1.0 ModelIcon.qml

@@ -8,5 +8,6 @@
     ./theme.nix
     ./browser.nix
     ./llm-serving
+    ./seafile.nix
   ];
 }

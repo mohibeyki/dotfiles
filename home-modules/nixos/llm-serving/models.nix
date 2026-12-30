@@ -22,8 +22,8 @@ let
   qwenDrafter = "${qwenDir}/mtp-rt";
 
   glimmerDir = "${dataDir}/models/muse-glimmer-1.5-30b";
-  glimmerModel = "${glimmerDir}/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf";
-  glimmerDrafter = "${glimmerDir}/dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf";
+  glimmerModel = "${glimmerDir}/Muse-Glimmer-1.5-30B-UD-Q3_K_XL.gguf";
+  glimmerDrafter = "${glimmerDir}/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf";
   glimmerTokenizer = "${glimmerDir}/tokenizer";
   glimmerEfforts = [
     "low"
@@ -129,7 +129,7 @@ in
     title = "Muse Glimmer 1.5 30B";
     description = "Careful, for hard problems";
     icon = "psychology";
-    id = "muse-glimmer-1.5-30b-ud-q4_k_xl";
+    id = "muse-glimmer-1.5-30b-ud-q3_k_xl";
 
     requiredFiles = [
       glimmerModel

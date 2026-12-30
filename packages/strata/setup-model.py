@@ -22,17 +22,12 @@ QWEN_SHARDS = {
     f"Qwen4-35B-A3B-{QWEN_BUILD}-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
 }
 
-GLIMMER_MODEL = "Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf"
-GLIMMER_DRAFTER = "dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf"
+GLIMMER_URL = f"{HUGGING_FACE}/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a"
+GLIMMER_MODEL = "Muse-Glimmer-1.5-30B-UD-Q3_K_XL.gguf"
+GLIMMER_DRAFTER = "dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
 GLIMMER_FILES = {
-    GLIMMER_MODEL: (
-        "unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a",
-        "638bff03d01a73b9a6efb869f8044e629f42664e947d1fc41956cdc192d584fa",
-    ),
-    GLIMMER_DRAFTER: (
-        "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/resolve/50d3ef7c9a9df569ab7ada95cb9bd816bb9279e1",
-        "c3e5501f312c505bd77debe4094e45a192aa7b06ec0d7e3a7a3ce0492b15d076",
-    ),
+    GLIMMER_MODEL: "8a52c27e22b8b87391d601a379ba122d27dc7e23b97ac7a477e85ea34cf8e5e0",
+    GLIMMER_DRAFTER: "06617fd223cfaaa9ced6eb06d926a63e28b91f3ddfe9601de39933203f0e4be9",
 }
 
 
@@ -164,8 +159,8 @@ class Glimmer:
 
     def prepare(self):
         self.files.mkdir(parents=True, exist_ok=True)
-        for name, (repository, digest) in GLIMMER_FILES.items():
-            download(self.files / name, f"{HUGGING_FACE}/{repository}/{name}", digest)
+        for name, digest in GLIMMER_FILES.items():
+            download(self.files / name, f"{GLIMMER_URL}/{name}", digest)
         create(self.files / "tokenizer", self.export_tokenizer)
 
 

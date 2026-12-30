@@ -68,7 +68,7 @@ Home Manager's `dotfiles.host` option carries NixOS-specific values:
 - `models.nix` holds one entry for each model. The services, client configs, fish functions, and widget data come from it. Add a model there, and add its files to `packages/strata/setup-model.py`.
 - `llm-serving-qwen.service` and `llm-serving-glimmer.service` are systemd user services. They do not start at login. `systemctl --user start llm-serving-qwen` returns when the server is healthy. Logs: `journalctl --user -u llm-serving-<model>` and `~/.local/state/strata/<model>-engine.log`.
 - Only one model runs at a time, on `127.0.0.1:8095`. `Conflicts=` and `After=` make systemd stop one before it starts the other.
-- `qwenVramReserveMib` in `models.nix` sets the VRAM that stays free with Qwen. Glimmer leaves about 2.4 GB free.
+- `qwenVramReserveMib` in `models.nix` sets the VRAM that stays free with Qwen. Glimmer leaves about 3 GB free.
 - Glimmer uses reasoning effort `low` when a request names none. A client can select `medium`, `high`, or `xhigh`. The server applies the sampling of the model card.
 - Fish functions `opencode-qwen`, `opencode-glimmer`, `pi-qwen`, and `pi-glimmer` start the service and then the client. They ask before they stop the other model. They do not change the client settings in the home directory.
 - The Dux plugin in `plugin/` shows the model state and GPU use. Its popout starts, stops, and switches models. Middle click starts or stops the last model. The defaults for the shown statistics and the poll interval are in `default.nix`. Changes in the popout are kept in the Dux plugin state.

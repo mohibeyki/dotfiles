@@ -990,7 +990,8 @@
         "nix-flatpak": "nix-flatpak",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_3",
-        "rose-pine-hyprcursor": "rose-pine-hyprcursor"
+        "rose-pine-hyprcursor": "rose-pine-hyprcursor",
+        "strata": "strata"
       }
     },
     "rose-pine-hyprcursor": {
@@ -1033,6 +1034,23 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "strata": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798564412,
+        "narHash": "sha256-rlf+sVqvUsJdxXKgMapM0fdUL9P0WsQlkJ0fOHIoWVY=",
+        "owner": "Niko1221",
+        "repo": "Strata",
+        "rev": "d339af10f7739b49ffcf49349250d7aef39a45a3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Niko1221",
+        "ref": "v0.2.46",
+        "repo": "Strata",
         "type": "github"
       }
     },

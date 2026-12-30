@@ -73,6 +73,7 @@ Home Manager's `dotfiles.host` option carries NixOS-specific values:
 - Fish functions `opencode-qwen`, `opencode-glimmer`, `pi-qwen`, and `pi-glimmer` start the service and then the client. They ask before they stop the other model. They do not change the client settings in the home directory.
 - The Dux plugin in `plugin/` shows the model state and GPU use. Its popout starts, stops, and switches models. Middle click starts or stops the last model. The defaults for the shown statistics and the poll interval are in `default.nix`. Changes in the popout are kept in the Dux plugin state.
 - Nix enables the plugin, and `home-modules/nixos/dux.nix` puts it in the bar. `settings.json` and `plugin_settings.json` are read-only, so change the bar and the plugin switches in Nix.
+- The release tag of the `strata` input in `flake.nix` pins Strata. Change the tag to update it.
 - Model files are in `~/.local/share/strata`, not in the Nix store. Run `strata-setup [qwen|glimmer|all]` to download and prepare them. It keeps the files that are there. `strata-setup --from DIR` reuses the files of an older Strata folder.
 
 ## Configuration conventions
@@ -111,6 +112,7 @@ Home Manager's `dotfiles.host` option carries NixOS-specific values:
 | `neovim-nightly-overlay` | Nightly Neovim overlay |
 | `llm-agents` | LLM command-line tools |
 | `lanzaboote` | Secure Boot |
+| `strata` | Strata source for the local model server |
 | `nix-homebrew` | Pinned Homebrew on macOS |
 | `homebrew-core` | Pinned Homebrew core tap |
 | `homebrew-cask` | Pinned Homebrew cask tap |

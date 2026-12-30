@@ -1,22 +1,22 @@
 {
+  inputs,
   lib,
   callPackage,
   runCommand,
-  fetchFromGitHub,
   makeWrapper,
   python3,
   curl,
   coreutils,
 }:
 let
-  version = "0.2.44";
+  src = inputs.strata;
 
-  src = fetchFromGitHub {
-    owner = "Niko1221";
-    repo = "Strata";
-    rev = "464a7bde8c67caf98a65a971fa8bc9856720941c";
-    hash = "sha256-pVgvqfF5INo0LFcosOcFzNHYH1freP95zX2vzYpogic=";
-  };
+  release = lib.head (
+    builtins.match ''.*PRODUCT_VERSION = "([^"]+)".*'' (
+      builtins.readFile "${src}/terminal/strata_cli/__init__.py"
+    )
+  );
+  version = "${release}+${src.shortRev}";
 
   buildEngine = callPackage ./engine.nix { inherit src version; };
 

@@ -67,8 +67,6 @@ in
         qwenExpertProfile
         "--expert-cache"
         "auto"
-        "--prefill"
-        "4096"
         "--vram-reserve-mib"
         (toString qwenVramReserveMib)
         "--kv"
@@ -77,6 +75,11 @@ in
         (toString context)
         "--kv-resident"
         "32768"
+      ];
+      # The server changes a 4096 prefill chunk to "auto" unless it is in user_args.
+      user_args = [
+        "--prefill"
+        "4096"
       ];
       tokenizer = "${qwenPack}/tokenizer";
       arch = "qwen4exp_q4_lite";

@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -26,7 +27,7 @@ let
     statsWhenStopped = false;
   };
 
-  strata = pkgs.callPackage ../../../packages/strata { };
+  strata = pkgs.callPackage ../../../packages/strata { inherit inputs; };
   dataDir = "${config.xdg.dataHome}/strata";
   stateDir = "${config.xdg.stateHome}/strata";
 

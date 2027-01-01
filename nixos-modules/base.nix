@@ -76,7 +76,6 @@
       };
     };
 
-    # Advertise sauron.local and resolve other *.local hostnames (mDNS/Bonjour).
     avahi = {
       enable = true;
       nssmdns4 = true;
@@ -104,9 +103,6 @@
     };
   };
 
-  # programs.fish.enable is also set in home-modules/fish.nix for HM user config.
-  # Both are required: the system-level declaration enables fish as the login shell;
-  # the HM declaration configures aliases, plugins, and other user settings.
   programs.fish.enable = true;
 
   system.stateVersion = "26.05";

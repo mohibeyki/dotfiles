@@ -15,6 +15,5 @@ in
       pi
       grok
     ]
-    # macOS uses the official native installer (~/.local/bin/claude) instead.
     ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ claude-code ];
 }

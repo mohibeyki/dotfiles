@@ -10,7 +10,6 @@ let
 
   luaString = value: builtins.toJSON value;
 
-  # Render a monitor as a Lua table. `extra` is appended verbatim (e.g. `disabled = false,`).
   monitorToLua =
     extra: monitor:
     let
@@ -113,8 +112,6 @@ let
 in
 {
   xdg.configFile = {
-    # UWSM exports these before starting the compositor and removes them when
-    # the session ends. Lua-only env vars do not reliably reach systemd apps.
     "uwsm/env-hyprland".text = ''
       ${lib.concatStringsSep "\n" (map envToShell env)}
       export HYPRLAND_NO_SD_VARS=1
@@ -143,8 +140,6 @@ in
     '';
   };
 
-  # NixOS programs.hyprland + UWSM owns the compositor binary and session.
-  # Home Manager only materializes config (Lua under xdg.configFile above).
   wayland.windowManager.hyprland = {
     enable = true;
     package = null;

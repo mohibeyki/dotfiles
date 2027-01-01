@@ -4,7 +4,6 @@
   dataDir,
 }:
 let
-  # VRAM that the Qwen engine leaves free. The rest holds the trunk and the hot experts.
   qwenVramReserveMib = 4096;
 
   context = 409600;
@@ -49,7 +48,6 @@ in
       "${qwenPack}/tokenizer"
     ];
     environment = [
-      # Without this, the prompt reader fills free VRAM above 3 GiB with a weight cache.
       "STRATA_PF_W8A8_CACHE_MIB=0"
     ];
     server = {
@@ -76,7 +74,6 @@ in
         "--kv-resident"
         "32768"
       ];
-      # The server changes a 4096 prefill chunk to "auto" unless it is in user_args.
       user_args = [
         "--prefill"
         "4096"

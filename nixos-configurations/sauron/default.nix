@@ -45,7 +45,6 @@ in
 
   time.timeZone = "America/Los_Angeles";
 
-  # Existing data stays uncompressed until rewritten.
   fileSystems = {
     "/".options = [ "compress=zstd:3" ];
     "/home".options = [ "compress=zstd:3" ];
@@ -68,7 +67,7 @@ in
 
   zramSwap = {
     enable = true;
-    memoryPercent = 25; # ~16GB on 64GB RAM
+    memoryPercent = 25;
     algorithm = "zstd";
   };
 
@@ -79,14 +78,11 @@ in
 
   networking = {
     hostName = "sauron";
-    # Disabled intentionally — machine is behind a NAT router with no port forwarding,
-    # and dev work requires frequent port exposure for testing.
     firewall.enable = false;
   };
 
   nixpkgs.overlays = overlays ++ sauronOverlays;
 
-  # / and /nix share one filesystem, so the default device deduplication scrubs it once.
   services = {
     btrfs.autoScrub.enable = true;
     openssh.enable = true;

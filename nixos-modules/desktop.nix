@@ -16,14 +16,11 @@
 
   services = {
     desktopManager.plasma6.enable = true;
-    # Plasma 6 enables these as mkDefault; Hyprland is the primary session.
     orca.enable = false;
     blueman = {
       enable = true;
     };
 
-    # KWallet is the selected secret backend; avoid GNOME Keyring racing for
-    # org.freedesktop.secrets and confusing Chromium-based session encryption.
     gnome.gnome-keyring.enable = lib.mkForce false;
   };
 
@@ -37,8 +34,6 @@
   xdg.menus.enable = true;
 
   environment = {
-    # Allow the 1Password desktop app to unlock the Brave extension.
-    # https://wiki.nixos.org/wiki/1Password#Unlocking_browser_extensions
     etc."1password/custom_allowed_browsers" = {
       text = ''
         brave

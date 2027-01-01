@@ -1,8 +1,6 @@
-# ai
 .claude
 .pi
 
-# nix
 .direnv
 result
 result-*

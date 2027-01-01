@@ -58,7 +58,6 @@ let
     };
 
   waitUntilHealthy = healthScript "llm-serving-wait-until-healthy" ''
-    # A stop during the load is not a failure.
     trap 'exit 0' INT
     until ${isHealthy}; do
       kill -0 "$MAINPID" 2>/dev/null || exit 1
@@ -99,7 +98,6 @@ let
       Unit = {
         Description = "Local model server: ${model.title}";
         X-SwitchMethod = "keep-old";
-        # One model at a time. The order makes the old one stop before the new one starts.
         Conflicts = map serviceOf otherKeys;
         After = map serviceOf (lib.filter (other: other < key) otherKeys);
       };
@@ -220,7 +218,6 @@ in
     src = ./plugin;
   };
 
-  # The plugin options of Dux cannot enable only one plugin.
   xdg.configFile."dms/plugin_settings.json".source =
     (pkgs.formats.json { }).generate "plugin_settings.json"
       { ${pluginId} = widgetData; };

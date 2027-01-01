@@ -11,7 +11,6 @@ in
       format = "ssh";
       signByDefault = true;
       key = signingKey;
-      # signer is set by onepassword.nix.
       allowedSigners = ''
         mohibeyki@gmail.com namespaces="git" ${signingKey}
       '';

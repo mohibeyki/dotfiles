@@ -2,8 +2,6 @@
   description = "Mohi's nix config flake";
 
   inputs = {
-    # nixos-unstable is the channel Hydra publishes to cache.nixos.org.
-    # nixpkgs-unstable is not, so a NixOS rebuild compiles the system.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
@@ -165,7 +163,6 @@
                   taplo
                 ];
               };
-              # Tools used while working in this repository.
               default = pkgs.mkShell {
                 inputsFrom = [
                   nix
@@ -175,9 +172,6 @@
               };
             };
 
-            # Eval-only: does not build the host. Realizes a drvPath string so
-            # `nix flake check` on this system actually type-checks the matching
-            # host (legolas on Darwin, sauron on Linux).
             checks = {
               format = pkgs.runCommand "format-check" { nativeBuildInputs = [ treefmt ]; } ''
                 treefmt --ci --no-cache --tree-root ${./.}

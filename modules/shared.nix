@@ -8,7 +8,7 @@
   nix = {
     package = pkgs.nixVersions.latest;
     settings = {
-      download-buffer-size = 256 * 1024 * 1024; # 256MiB
+      download-buffer-size = 256 * 1024 * 1024;
 
       experimental-features = [
         "nix-command"
@@ -30,7 +30,6 @@
       ];
     };
 
-    # Periodic `nix-store --optimise` (systemd timer on Linux, launchd on Darwin).
     optimise.automatic = true;
 
     gc = {

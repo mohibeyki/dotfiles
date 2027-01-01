@@ -26,7 +26,6 @@
 
   programs = {
     fish.enable = true;
-    # CLI only; the desktop app is the vendor DMG under /Applications.
     _1password.enable = true;
   };
 

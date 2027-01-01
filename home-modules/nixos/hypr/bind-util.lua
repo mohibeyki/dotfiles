@@ -1,4 +1,3 @@
--- Shared helpers for binds.lua and binds-dux.lua.
 local M = { main_mod = "SUPER" }
 
 function M.bind(key, action, options)

@@ -29,7 +29,6 @@ in
   gtk = {
     enable = true;
 
-    # Override existing config files
     gtk2.force = true;
 
     colorScheme = "dark";
@@ -44,7 +43,6 @@ in
 
     gtk4 = {
       enable = true;
-      # stateVersion 26.05 no longer copies gtk.theme onto GTK 4.
       theme = {
         inherit (gtkTheme) name package;
       };
@@ -67,9 +65,5 @@ in
     };
   };
 
-  # Without this, Qt apps running outside a full Plasma session (Hyprland)
-  # initialize with a default light palette. This breaks xdg-desktop-portal-kde
-  # (reports prefer-light) and KDE apps like Dolphin (mismatched alternating
-  # row colors).
   systemd.user.sessionVariables.QT_QPA_PLATFORMTHEME = "kde";
 }

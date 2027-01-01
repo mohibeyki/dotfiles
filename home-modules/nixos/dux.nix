@@ -20,7 +20,6 @@
     settings = {
       configVersion = 17;
       currentThemeName = "purple";
-      # The default bar of Dux, with "llmServing" added. Dux does not fill in missing keys.
       barConfigs = [
         {
           id = "default";

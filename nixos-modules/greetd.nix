@@ -5,15 +5,12 @@
 }:
 {
   services.displayManager = {
-    # Both Hyprland and Plasma are registered by their respective NixOS modules.
     defaultSession = "hyprland-uwsm";
     dux-greeter = {
       enable = true;
       compositor = {
         name = "hyprland";
         customConfig = ''
-          -- A greeter is not a desktop session: do not activate desktop targets
-          -- or publish its short-lived display into its user service manager.
           hl.env("DMS_RUN_GREETER", "1")
           hl.env("HYPRLAND_NO_SD_VARS", "1")
           hl.env("HYPRLAND_NO_SD_TARGET", "1")
@@ -22,8 +19,6 @@
             xwayland = { enabled = false },
           })
 
-          -- Same layout/mode as the desktop, but 8-bit. 10-bit modeset in the
-          -- greeter compositor is a common NVIDIA black-screen at login.
           local host = dofile("${
             config.home-manager.users.mohi.xdg.configFile."hypr/generated-host.lua".source
           }")
@@ -37,9 +32,6 @@
     };
   };
 
-  # Preserve KDE Wallet unlock for Plasma sessions started through greetd.
-  # Pin the Plasma 6 helper; the option default is the same package, but greetd
-  # is the PAM service that actually runs at graphical login.
   security.pam.services.greetd.kwallet = {
     enable = true;
     package = pkgs.kdePackages.kwallet-pam;

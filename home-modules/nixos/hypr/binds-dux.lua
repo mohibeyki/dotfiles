@@ -1,4 +1,3 @@
--- Dux Shell binds. The `dms` CLI keeps its upstream name.
 local util = require("bind-util")
 local main_mod, exec = util.main_mod, util.exec
 local volume_options = { locked = true, repeating = true }

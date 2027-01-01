@@ -5,8 +5,6 @@
   ...
 }:
 let
-  # Desktop launchers do not necessarily source the shell initialization that
-  # sets DOCKER_HOST. Point this launcher explicitly at Sauron's rootless daemon.
   rootlessLazydocker = pkgs.writeShellScript "rootless-lazydocker" ''
     export DOCKER_HOST="unix://''${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is not set}/docker.sock"
     exec ${lib.getExe pkgs.lazydocker} "$@"
@@ -31,7 +29,6 @@ let
         icon
         categories
         ;
-      # A separate process gives each tool its own window identity and lifetime.
       exec = ''${lib.getExe config.programs.ghostty.package} --gtk-single-instance=false --class=${appId} --title="${name}" --working-directory="${config.home.homeDirectory}" -e ${command}'';
       terminal = false;
       settings.StartupWMClass = appId;

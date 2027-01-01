@@ -48,7 +48,6 @@ hl.config({
         preserve_split = true,
     },
     render = {
-        -- auto HDR forces a monitor resync on fullscreen
         cm_auto_hdr = 0,
     },
     xwayland = {
@@ -61,7 +60,5 @@ hl.animation({ leaf = "windows", enabled = true, speed = 4, bezier = "default", 
 hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "default", style = "slide" })
 
 hl.on("hyprland.start", function()
-    -- `uwsm start -F` plus HYPRLAND_NO_SD_VARS require an explicit finalize
-    -- before other session units (kwallet) can start.
     hl.dispatch(hl.dsp.exec_cmd("uwsm finalize && systemctl --user --no-block start plasma-kwallet-pam.service"))
 end)

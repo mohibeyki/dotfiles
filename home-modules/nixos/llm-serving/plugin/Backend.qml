@@ -28,7 +28,6 @@ Singleton {
     property var queuedActions: []
     property int actionGeneration: 0
 
-    // Some light themes keep the pale dark-mode error colour.
     readonly property color errorColor: Theme.isLightMode ? "#b3261e" : Theme.error
     readonly property color warningColor: Theme.isLightMode ? "#8a5000" : Theme.warning
     readonly property int historyLength: 60
@@ -98,7 +97,6 @@ Singleton {
         runAction(["systemctl", "--user", "stop", "--no-block", model.unit]);
     }
 
-    // A state query from before an action would overwrite the state that the action sets.
     function runAction(command) {
         actionGeneration += 1;
         queuedActions = queuedActions.concat([command]);

@@ -8,18 +8,6 @@ window-rule {
 }
 
 window-rule {
-    match is-active=false
-    opacity 0.85
-    shadow {
-        draw-behind-window true
-        inactive-color "#1a1a1aee"
-    }
-    background-effect {
-        blur false
-    }
-}
-
-window-rule {
     match app-id="^1[Pp]assword$"
     open-floating true
     default-column-width { fixed 1200; }

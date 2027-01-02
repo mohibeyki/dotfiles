@@ -1,0 +1,64 @@
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+    draw-border-with-background false
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match is-active=false
+    opacity 0.85
+    shadow {
+        draw-behind-window true
+        inactive-color "#1a1a1aee"
+    }
+    background-effect {
+        blur false
+    }
+}
+
+window-rule {
+    match app-id="^1[Pp]assword$"
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id=r#"(About|com\.mohi\.tui\.)"#
+    match app-id=r#"^(xdg-desktop-portal-gtk|xdg-desktop-portal-gnome|xdg-desktop-portal-kde|org\.kde\.kdialog|org\.freedesktop\.impl\.portal\.desktop\.kde)$"# title="^(Open.*Files?|Open [Ff]older.*|Save.*Files?|Save.*As|Save|All Files)"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id="^gparted$"
+    match app-id="^transmission-gtk$"
+    match app-id=r#"^org\.pulseaudio\.pavucontrol$"#
+    match app-id="^steam$" title="^(Friends List|Chat)$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="^steam$" title=r#"^notificationtoasts_\d+_desktop$"#
+    open-floating true
+    open-focused false
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+}
+
+window-rule {
+    match app-id="^steam_app_"
+    match app-id="^gamescope$"
+    open-on-workspace "games"
+    open-fullscreen true
+    open-focused true
+    shadow {
+        off
+    }
+    background-effect {
+        blur false
+    }
+}

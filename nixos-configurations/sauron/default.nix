@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   overlays,
   pkgs,
   ...
@@ -12,7 +13,7 @@ let
   monitors = {
     main = {
       output = "desc:ASUSTek COMPUTER INC PG32UCDM S6LMQS030023";
-      mode = "3840x2160@240";
+      mode = "3840x2160@240.016";
       position = "3072x0";
       scale = 1.25;
       bitdepth = 10;
@@ -22,7 +23,7 @@ let
 
     side = {
       output = "desc:ASUSTek COMPUTER INC XG32UCDS W3LMQV042954";
-      mode = "3840x2160@165";
+      mode = "3840x2160@164.991";
       position = "0x0";
       scale = 1.25;
       bitdepth = 10;
@@ -130,7 +131,7 @@ in
 
       dotfiles.host = {
         isNvidia = true;
-        monitors = builtins.attrValues monitors;
+        monitors = lib.mapAttrsToList (name: monitor: monitor // { inherit name; }) monitors;
         workspaces = [
           {
             id = 1;

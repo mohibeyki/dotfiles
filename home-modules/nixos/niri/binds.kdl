@@ -1,0 +1,77 @@
+binds {
+    Mod+H { focus-column-or-monitor-left; }
+    Mod+Left { focus-column-or-monitor-left; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+Down { focus-window-or-workspace-down; }
+    Mod+K { focus-window-or-workspace-up; }
+    Mod+Up { focus-window-or-workspace-up; }
+    Mod+L { focus-column-or-monitor-right; }
+    Mod+Right { focus-column-or-monitor-right; }
+
+    Mod+Alt+H { focus-monitor-left; }
+    Mod+Alt+Left { focus-monitor-left; }
+    Mod+Alt+L { focus-monitor-right; }
+    Mod+Alt+Right { focus-monitor-right; }
+
+    Mod+Ctrl+H { move-column-left-or-to-monitor-left; }
+    Mod+Ctrl+Left { move-column-left-or-to-monitor-left; }
+    Mod+Ctrl+J { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+Down { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+K { move-window-up-or-to-workspace-up; }
+    Mod+Ctrl+Up { move-window-up-or-to-workspace-up; }
+    Mod+Ctrl+L { move-column-right-or-to-monitor-right; }
+    Mod+Ctrl+Right { move-column-right-or-to-monitor-right; }
+
+    Mod+Ctrl+Alt+H { move-column-to-monitor-left; }
+    Mod+Ctrl+Alt+Left { move-column-to-monitor-left; }
+    Mod+Ctrl+Alt+L { move-column-to-monitor-right; }
+    Mod+Ctrl+Alt+Right { move-column-to-monitor-right; }
+
+    Mod+Shift+H { set-column-width "-10%"; }
+    Mod+Shift+Left { set-column-width "-10%"; }
+    Mod+Shift+J { set-window-height "+10%"; }
+    Mod+Shift+Down { set-window-height "+10%"; }
+    Mod+Shift+K { set-window-height "-10%"; }
+    Mod+Shift+Up { set-window-height "-10%"; }
+    Mod+Shift+L { set-column-width "+10%"; }
+    Mod+Shift+Right { set-column-width "+10%"; }
+
+    Mod+Tab { focus-workspace-down; }
+    Mod+Shift+Tab { focus-workspace-up; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+Shift+1 { move-window-to-workspace 1 focus=false; }
+    Mod+Shift+2 { move-window-to-workspace 2 focus=false; }
+    Mod+Shift+3 { move-window-to-workspace 3 focus=false; }
+    Mod+Shift+4 { move-window-to-workspace 4 focus=false; }
+    Mod+Shift+5 { move-window-to-workspace 5 focus=false; }
+    Mod+Shift+6 { move-window-to-workspace 6 focus=false; }
+    Mod+Shift+7 { move-window-to-workspace 7 focus=false; }
+    Mod+Shift+8 { move-window-to-workspace 8 focus=false; }
+    Mod+Shift+9 { move-window-to-workspace 9 focus=false; }
+
+    Mod+Return repeat=false { spawn "ghostty"; }
+    Mod+B repeat=false { spawn "brave-origin"; }
+    Mod+E repeat=false { spawn "dolphin"; }
+
+    Mod+Q repeat=false { close-window; }
+    Mod+Ctrl+Shift+Q repeat=false { spawn "niri-kill-focused-window"; }
+    Mod+T { toggle-window-floating; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Shift+D { switch-preset-column-width; }
+    Mod+Shift+S { consume-or-expel-window-left; }
+
+    Mod+S { screenshot; }
+    Mod+O repeat=false { toggle-overview; }
+    Mod+Shift+M repeat=false { spawn "monitor-menu"; }
+}

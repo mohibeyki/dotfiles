@@ -4,7 +4,7 @@
 
 This flake manages two systems:
 
-- `sauron`: NixOS desktop (`x86_64-linux`) with Hyprland/UWSM, Dux Shell, Plasma, NVIDIA, Flatpak, gaming, rootless Docker, and Home Manager.
+- `sauron`: NixOS desktop (`x86_64-linux`) with Hyprland/UWSM (default), niri, Dux Shell, Plasma, NVIDIA, Flatpak, gaming, rootless Docker, and Home Manager.
 - `legolas`: macOS (`aarch64-darwin`) with nix-darwin and Home Manager.
 
 Home Manager is integrated into each system rebuild; do not use a separate interactive `home-manager switch` workflow.
@@ -41,12 +41,12 @@ statix check
 - `flake.lock` — locked input revisions.
 - `nixos-configurations/sauron/` — NixOS host definition and generated hardware configuration.
 - `darwin-configurations/legolas/` — nix-darwin host definition.
-- `nixos-modules/` — NixOS base, desktop, Hyprland, greeter, Secure Boot, gaming, NVIDIA, and containers modules.
+- `nixos-modules/` — NixOS base, desktop, Hyprland, niri, greeter, Secure Boot, gaming, NVIDIA, and containers modules.
 - `darwin-modules/` — Darwin settings and imports for shared system modules.
 - `modules/` — shared Nix settings, fonts, packages, and system development tools.
 - `packages/strata/` — the Strata engines (CUDA, `sm_89`; `q4_lite` for Qwen, `strata-glimmer` for Glimmer), the server, and the model setup script.
 - `home-configurations/mohi/` — shared Home Manager username, home directory, and state version.
-- `home-modules/` — shared Home Manager settings; `home-modules/nixos/` contains Linux desktop modules and Hyprland Lua files.
+- `home-modules/` — shared Home Manager settings; `home-modules/nixos/` contains Linux desktop modules, Hyprland Lua files, and niri KDL files.
 - `darwin-modules/homebrew.nix` — nix-homebrew pins Homebrew and its core and cask taps; nix-darwin installs the OmniWM cask, with OmniWM `settings.luau` and `init.luau` in `home-modules/omniwm/`.
 
 ## Flake architecture
@@ -56,10 +56,14 @@ statix check
 Home Manager's `dotfiles.host` option carries NixOS-specific values:
 
 - `isNvidia` selects NVIDIA environment variables.
-- `monitors` defines monitor output, mode, position, scale, bit depth, VRR, color mode, and optional ICC profile.
+- `monitors` defines monitor short name (`main`, `side`), output, mode, position, scale, bit depth, VRR, color mode, and optional ICC profile.
 - `workspaces` defines Hyprland workspace IDs, monitor assignments, defaults, and persistence.
 
-`home-modules/nixos/hyprland.nix` generates host Lua data and `uwsm/env-hyprland`. The compositor runs through UWSM; Dux Shell and the 1Password GUI service are tied to the Hyprland UWSM session. The 1Password service is ordered after Dux Shell for tray integration. `hypr/hyprland.lua` loads only the Dux-generated `dms/windowrules.lua` and `dms/layout.lua` from `~/.config/hypr/dms/` with `pcall(require, ...)`, before the repo's settings so the repo wins on overlapping keys; the other Dux fragments are skipped on purpose. Keybinds are split into `binds.lua` and `binds-dux.lua`, which share helpers from `bind-util.lua`. Upstream Dux identifiers keep their `dms` names (the `dms` CLI, `dms.service`, `programs.dank-material-shell`, the `dms-greeter` user, `~/.config/hypr/dms/`); repo-owned names use `dux`. The main and side monitor hardware descriptions are intentionally specific to `sauron`; the secondary-monitor toggle targets the configured side display. Do not generalize these identifiers unless asked. NixOS desktop modules are not imported on Darwin.
+`home-modules/nixos/hyprland.nix` generates host Lua data and `uwsm/env-hyprland`. Hyprland runs through UWSM. niri is a second session that runs through `niri-session` and `niri.service`. `home-modules/nixos/session.nix` holds the session units that start Dux Shell, 1Password, and Seafile, and the environment variables that both sessions use. 1Password and Seafile are ordered after Dux Shell for tray integration. `hypr/hyprland.lua` loads only the Dux-generated `dms/windowrules.lua` and `dms/layout.lua` from `~/.config/hypr/dms/` with `pcall(require, ...)`, before the repo's settings so the repo wins on overlapping keys; the other Dux fragments are skipped on purpose. Keybinds are split into `binds.lua` and `binds-dux.lua`, which share helpers from `bind-util.lua`. Upstream Dux identifiers keep their `dms` names (the `dms` CLI, `dms.service`, `programs.dank-material-shell`, the `dms-greeter` user, `~/.config/hypr/dms/`); repo-owned names use `dux`. The main and side monitor hardware descriptions are intentionally specific to `sauron`; niri and the monitor menu use the monitor names `main` and `side`. Do not generalize these identifiers unless asked. NixOS desktop modules are not imported on Darwin.
+
+`home-modules/nixos/niri.nix` installs the KDL files in `niri/`, adds the generated `host.kdl`, and runs `niri validate` at build time. niri includes only the Dux files `niri/dms/layout.kdl` and `niri/dms/windowrules.kdl`. niri needs the exact refresh rate in `monitors.mode`.
+
+`monitor-menu` (Super+Shift+M, both sessions) selects both monitors, main only, or side only. The choice is in `~/.local/state/monitor-menu/choice`.
 
 ## Local model server
 

@@ -1,0 +1,15 @@
+binds {
+    Mod+P { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+Shift+P { spawn "dms" "ipc" "call" "spotlight" "toggleQuery" "!"; }
+    Mod+C { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+    Mod+V { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+Comma { spawn "dms" "ipc" "call" "settings" "toggle"; }
+    Mod+Ctrl+Escape { spawn "dms" "ipc" "call" "lock" "lock"; }
+    Mod+Ctrl+Q { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+    XF86AudioMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+}

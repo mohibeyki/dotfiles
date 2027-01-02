@@ -1,73 +1,20 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
   inherit (config.dotfiles) host;
   inherit (host) workspaces;
 
-  luaString = value: builtins.toJSON value;
+  inherit (import ./monitor-lua.nix { inherit lib; }) luaString monitorToLua;
 
-  monitorToLua =
-    extra: monitor:
-    let
-      field = name: value: "  ${name} = ${value},";
-      optional =
-        name: lib.optional (monitor.${name} or null != null) (field name (luaString monitor.${name}));
-    in
-    lib.concatStringsSep "\n" (
-      [ "{" ]
-      ++ [
-        (field "output" (luaString monitor.output))
-        (field "mode" (luaString monitor.mode))
-        (field "position" (luaString monitor.position))
-        (field "scale" (luaString monitor.scale))
-        (field "bitdepth" (toString monitor.bitdepth))
-        (field "vrr" (toString monitor.vrr))
-      ]
-      ++ optional "cm"
-      ++ optional "icc"
-      ++ lib.optional (extra != "") "  ${extra}"
-      ++ [ "}" ]
-    );
+  env = config.dotfiles.session.env // {
+    HYPRCURSOR_THEME = "rose-pine-hyprcursor";
+    HYPRCURSOR_SIZE = "24";
+  };
 
-  env = [
-    [
-      "ELECTRON_OZONE_PLATFORM_HINT"
-      "auto"
-    ]
-    [
-      "NIXOS_OZONE_WL"
-      "1"
-    ]
-    [
-      "HYPRCURSOR_THEME"
-      "rose-pine-hyprcursor"
-    ]
-    [
-      "HYPRCURSOR_SIZE"
-      "24"
-    ]
-  ]
-  ++ lib.optionals host.isNvidia [
-    [
-      "LIBVA_DRIVER_NAME"
-      "nvidia"
-    ]
-    [
-      "__GLX_VENDOR_LIBRARY_NAME"
-      "nvidia"
-    ]
-    [
-      "NVD_BACKEND"
-      "direct"
-    ]
-  ];
-
-  envToShell =
-    entry: "export ${builtins.elemAt entry 0}=${lib.escapeShellArg (builtins.elemAt entry 1)}";
+  envToShell = name: value: "export ${name}=${lib.escapeShellArg value}";
 
   workspaceToLua = workspace: ''
     {
@@ -77,43 +24,13 @@ let
       persistent = ${if workspace.persistent then "true" else "false"},
     },'';
 
-  secondaryMonitor = lib.findFirst (
-    monitor: monitor.output == "desc:ASUSTek COMPUTER INC XG32UCDS W3LMQV042954"
-  ) (throw "The configured secondary monitor is missing from dotfiles.host.monitors") host.monitors;
-
-  toggleSecondaryMonitor = pkgs.writeShellScriptBin "toggle-secondary-monitor" ''
-    set -eu
-
-    state_dir="''${XDG_STATE_HOME:-$HOME/.local/state}/hypr"
-    mkdir -p "$state_dir"
-
-    monitors="$(hyprctl -j monitors)"
-    active="$(printf '%s\n' "$monitors" | ${lib.getExe pkgs.jq} \
-      --arg description ${lib.escapeShellArg (lib.removePrefix "desc:" secondaryMonitor.output)} \
-      'any(.[]; .description == $description and (.disabled != true))')"
-
-    if [ "$active" = true ]; then
-      result="$(hyprctl eval 'hl.monitor({ output = ${luaString secondaryMonitor.output}, disabled = true })')"
-      case "$result" in
-        ok*) printf '%s\n' disabled > "$state_dir/secondary-monitor"
-             printf '%s\n' "Secondary monitor disabled" ;;
-        *) printf '%s\n' "$result" >&2; exit 1 ;;
-      esac
-    else
-      result="$(hyprctl eval 'hl.monitor(${monitorToLua "disabled = false," secondaryMonitor})')"
-      case "$result" in
-        ok*) printf '%s\n' enabled > "$state_dir/secondary-monitor"
-             printf '%s\n' "Secondary monitor enabled" ;;
-        *) printf '%s\n' "$result" >&2; exit 1 ;;
-      esac
-    fi
-  '';
+  monitorOutputToLua = monitor: "[${luaString monitor.name}] = ${luaString monitor.output},";
 
 in
 {
   xdg.configFile = {
     "uwsm/env-hyprland".text = ''
-      ${lib.concatStringsSep "\n" (map envToShell env)}
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList envToShell env)}
       export HYPRLAND_NO_SD_VARS=1
       export HYPRLAND_NO_SD_TARGET=1
     '';
@@ -127,7 +44,9 @@ in
 
     "hypr/generated-host.lua".text = ''
       return {
-        secondaryMonitorOutput = ${luaString secondaryMonitor.output},
+        monitorOutputs = {
+      ${lib.concatStringsSep "\n" (map monitorOutputToLua host.monitors)}
+        },
 
         monitors = {
       ${lib.concatStringsSep "\n" (map (m: "${monitorToLua "" m},") host.monitors)}
@@ -152,6 +71,4 @@ in
     "Pictures/face.png".source = ../../assets/face.png;
     "Pictures/Wallpapers/wallpaper.jpg".source = ../../assets/wallpaper.jpg;
   };
-
-  home.packages = [ toggleSecondaryMonitor ];
 }

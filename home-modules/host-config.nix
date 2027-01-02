@@ -6,6 +6,20 @@ let
   inherit (lib) types;
 in
 {
+  options.dotfiles.session = {
+    units = lib.mkOption {
+      type = types.listOf types.str;
+      default = [ ];
+      description = "User units that mark the compositor sessions which start the desktop services.";
+    };
+
+    env = lib.mkOption {
+      type = types.attrsOf types.str;
+      default = { };
+      description = "Environment variables shared by all compositor sessions.";
+    };
+  };
+
   options.dotfiles.host = {
     isNvidia = lib.mkOption {
       type = types.bool;
@@ -17,6 +31,7 @@ in
       type = types.listOf (
         types.submodule {
           options = {
+            name = lib.mkOption { type = types.str; };
             output = lib.mkOption { type = types.str; };
             mode = lib.mkOption { type = types.str; };
             position = lib.mkOption { type = types.str; };
@@ -35,7 +50,7 @@ in
         }
       );
       default = [ ];
-      description = "Per-host monitor definitions for Hyprland.";
+      description = "Per-host monitor definitions for the compositors.";
     };
 
     workspaces = lib.mkOption {

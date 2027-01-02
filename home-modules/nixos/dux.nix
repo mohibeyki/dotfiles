@@ -1,9 +1,13 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
   ...
 }:
+let
+  inherit (config.dotfiles.session) units;
+in
 {
   programs.dank-material-shell = {
     enable = true;
@@ -14,7 +18,7 @@
     enableAudioWavelength = true;
     systemd = {
       enable = true;
-      target = "wayland-session@hyprland.desktop.target";
+      target = builtins.head units;
     };
 
     settings = {
@@ -157,8 +161,15 @@
     pkgs.zbar
   ];
 
-  systemd.user.services.dms.Unit.After = lib.mkForce [
-    "wayland-wm@hyprland.desktop.service"
-    "wayland-session-waitenv.service"
-  ];
+  systemd.user.services.dms = {
+    Unit = {
+      After = lib.mkForce [
+        "wayland-wm@hyprland.desktop.service"
+        "wayland-session-waitenv.service"
+        "niri.service"
+      ];
+      PartOf = lib.mkForce (units ++ [ "graphical-session.target" ]);
+    };
+    Install.WantedBy = lib.mkForce units;
+  };
 }

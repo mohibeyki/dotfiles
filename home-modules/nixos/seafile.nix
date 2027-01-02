@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   home.packages = [ pkgs.seafile-client ];
 
@@ -23,6 +28,6 @@
       Restart = "on-failure";
       RestartSec = 2;
     };
-    Install.WantedBy = [ "wayland-session@hyprland.desktop.target" ];
+    Install.WantedBy = config.dotfiles.session.units;
   };
 }
